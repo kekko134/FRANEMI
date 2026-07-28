@@ -1,0 +1,2110 @@
+{% extends "base.html" %}
+
+{% block title %}
+FRANEMI • Quest
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="quest-container">
+
+
+<style>
+
+/* ==================================================
+   FRANEMI QUEST - REBUILD CLEAN VERSION
+================================================== */
+
+
+*{
+box-sizing:border-box;
+}
+
+
+
+.quest-container{
+
+position:relative;
+
+width:100%;
+
+height:100vh;
+
+overflow:hidden;
+
+background:
+
+radial-gradient(circle at center,#172554,#020617 80%);
+
+color:white;
+
+font-family:inherit;
+
+}
+
+
+
+
+
+
+
+/* SFONDO */
+
+.quest-container::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+
+background-image:
+
+radial-gradient(#67e8f9 1px, transparent 1px);
+
+
+background-size:65px 65px;
+
+
+opacity:.2;
+
+
+animation:starsMove 25s linear infinite;
+
+}
+
+
+
+@keyframes starsMove{
+
+
+from{
+
+transform:translateY(0);
+
+}
+
+
+to{
+
+transform:translateY(-65px);
+
+}
+
+
+}
+
+
+
+
+
+
+
+/* =========================
+   BACK
+========================= */
+
+
+.back{
+
+
+position:absolute;
+
+
+top:25px;
+
+
+left:35px;
+
+
+padding:14px 35px;
+
+
+border-radius:30px;
+
+
+background:rgba(15,23,42,.85);
+
+
+border:1px solid #67e8f9;
+
+
+color:#67e8f9;
+
+
+text-decoration:none;
+
+
+letter-spacing:3px;
+
+
+font-size:12px;
+
+
+z-index:1000;
+
+
+transition:.3s;
+
+
+}
+
+
+
+.back:hover{
+
+
+background:#38bdf8;
+
+
+color:#020617;
+
+
+box-shadow:0 0 40px #38bdf8;
+
+
+}
+
+
+
+
+
+
+
+/* =========================
+   TITOLO
+========================= */
+
+
+.game-title{
+
+
+position:absolute;
+
+
+top:20px;
+
+
+left:0;
+
+
+width:100%;
+
+
+text-align:center;
+
+
+font-size:60px;
+
+
+letter-spacing:15px;
+
+
+color:#67e8f9;
+
+
+text-shadow:
+
+
+0 0 30px #38bdf8,
+
+
+0 0 80px #38bdf8;
+
+
+z-index:900;
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+   HUD SISTEMATO
+========================= */
+
+
+.game-hud{
+
+position:absolute;
+
+top:170px;
+
+left:40px;
+
+width:280px;
+
+min-height:240px;
+
+padding:30px;
+
+background:rgba(15,23,42,.95);
+
+border-radius:30px;
+
+border:1px solid rgba(103,232,249,.7);
+
+box-shadow:
+0 0 45px rgba(56,189,248,.4);
+
+z-index:9999;
+
+display:block;
+
+overflow:visible;
+
+}
+
+
+
+
+.hud-line{
+
+
+display:flex;
+
+
+justify-content:space-between;
+
+
+align-items:center;
+
+
+margin-bottom:15px;
+
+
+font-size:14px;
+
+
+letter-spacing:3px;
+
+
+color:#67e8f9;
+
+
+}
+
+
+
+
+.xp-bar{
+
+
+height:16px;
+
+
+width:100%;
+
+
+background:#020617;
+
+
+border-radius:20px;
+
+
+overflow:hidden;
+
+
+border:1px solid #67e8f9;
+
+
+margin:10px 0 22px;
+
+
+}
+
+
+
+#xpFill{
+
+
+height:100%;
+
+
+width:0%;
+
+
+background:
+
+
+linear-gradient(
+
+90deg,
+
+#38bdf8,
+
+white
+
+);
+
+
+
+box-shadow:
+
+0 0 25px #38bdf8;
+
+
+transition:1s;
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+   MONDO
+========================= */
+
+
+.space-world{
+
+
+position:absolute;
+
+
+left:50%;
+
+
+top:58%;
+
+
+transform:translate(-50%,-50%);
+
+
+
+width:900px;
+
+
+height:450px;
+
+
+max-width:75vw;
+
+
+
+background:
+
+
+radial-gradient(circle,#111827,#020617);
+
+
+
+border-radius:40px;
+
+
+
+border:1px solid rgba(103,232,249,.35);
+
+
+
+box-shadow:
+
+
+0 0 100px rgba(56,189,248,.35);
+
+
+
+overflow:hidden;
+
+
+
+z-index:100;
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+   LUNA
+========================= */
+
+
+.player{
+
+
+position:absolute;
+
+
+left:50%;
+
+
+top:50%;
+
+
+
+width:80px;
+
+
+height:80px;
+
+
+
+transform:translate(-50%,-50%);
+
+
+
+border-radius:50%;
+
+
+
+background:
+
+
+radial-gradient(
+
+circle at 35% 30%,
+
+white,
+
+#e2e8f0 45%,
+
+#94a3b8 80%
+
+);
+
+
+
+box-shadow:
+
+
+0 0 35px white,
+
+
+0 0 90px #38bdf8;
+
+
+
+animation:
+
+moonFloat 3s infinite ease-in-out;
+
+
+}
+
+
+
+@keyframes moonFloat{
+
+
+50%{
+
+margin-top:-8px;
+
+}
+
+
+}
+
+
+
+.player::after{
+
+
+content:"";
+
+
+position:absolute;
+
+
+inset:15px;
+
+
+border-radius:50%;
+
+
+background:
+
+
+radial-gradient(
+
+circle at 60% 40%,
+
+rgba(100,116,139,.3),
+
+transparent
+
+);
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+   STELLE
+========================= */
+
+
+.game-star{
+
+
+position:absolute;
+
+
+font-size:50px;
+
+
+color:white;
+
+
+cursor:pointer;
+
+
+z-index:200;
+
+
+
+text-shadow:
+
+
+0 0 20px white,
+
+
+0 0 60px #38bdf8;
+
+
+
+animation:
+
+pulseStar 2s infinite;
+
+
+}
+
+
+
+
+@keyframes pulseStar{
+
+
+50%{
+
+transform:scale(1.3);
+
+}
+
+
+}
+
+
+
+.star-hide{
+
+
+animation:
+
+destroyStar .7s forwards;
+
+
+}
+
+
+
+@keyframes destroyStar{
+
+
+to{
+
+opacity:0;
+
+transform:scale(3);
+
+}
+
+}
+
+
+/* =========================
+   MESSAGGIO IN BASSO
+========================= */
+
+
+.bottom-message{
+
+
+position:absolute;
+
+
+bottom:35px;
+
+
+left:50%;
+
+
+transform:translateX(-50%);
+
+
+
+min-width:430px;
+
+
+
+padding:18px 35px;
+
+
+
+background:
+
+rgba(15,23,42,.92);
+
+
+
+border-radius:30px;
+
+
+
+border:1px solid #67e8f9;
+
+
+
+color:#67e8f9;
+
+
+
+text-align:center;
+
+
+
+letter-spacing:2px;
+
+
+
+z-index:900;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+   XP POPUP
+========================= */
+
+
+.xp-popup{
+
+
+position:absolute;
+
+
+left:50%;
+
+
+top:45%;
+
+
+transform:translate(-50%,-50%);
+
+
+
+font-size:45px;
+
+
+
+font-weight:bold;
+
+
+
+color:#67e8f9;
+
+
+
+text-shadow:
+
+
+0 0 30px #38bdf8;
+
+
+
+z-index:1500;
+
+
+
+opacity:0;
+
+
+
+pointer-events:none;
+
+
+}
+
+
+
+.xp-animation{
+
+
+animation:xpFloat 1.5s forwards;
+
+
+}
+
+
+
+@keyframes xpFloat{
+
+
+0%{
+
+opacity:0;
+
+transform:translate(-50%,0) scale(.5);
+
+}
+
+
+30%{
+
+opacity:1;
+
+transform:translate(-50%,-50px) scale(1.3);
+
+}
+
+
+100%{
+
+opacity:0;
+
+transform:translate(-50%,-150px);
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+   JOYSTICK
+========================= */
+
+
+.joystick{
+
+
+position:absolute;
+
+
+right:40px;
+
+
+bottom:40px;
+
+
+
+width:180px;
+
+
+height:180px;
+
+
+
+z-index:1000;
+
+
+}
+
+
+
+.joy{
+
+
+position:absolute;
+
+
+width:55px;
+
+
+height:55px;
+
+
+
+border-radius:50%;
+
+
+
+background:
+
+rgba(15,23,42,.9);
+
+
+
+border:
+
+2px solid #67e8f9;
+
+
+
+color:#67e8f9;
+
+
+
+font-size:22px;
+
+
+
+cursor:pointer;
+
+
+
+box-shadow:
+
+0 0 25px #38bdf8;
+
+
+
+transition:.2s;
+
+
+}
+
+
+
+.joy:hover{
+
+
+background:#67e8f9;
+
+
+color:#020617;
+
+
+}
+
+
+
+.up{
+
+top:0;
+
+left:62px;
+
+}
+
+
+
+.left{
+
+left:0;
+
+top:62px;
+
+}
+
+
+
+.center{
+
+left:62px;
+
+top:62px;
+
+}
+
+
+
+.right{
+
+right:0;
+
+top:62px;
+
+}
+
+
+
+.down{
+
+bottom:0;
+
+left:62px;
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+   POPUP
+========================= */
+
+
+.star-popup,
+
+.final-popup,
+
+.unlock-popup{
+
+
+position:fixed;
+
+
+
+inset:0;
+
+
+
+display:none;
+
+
+
+align-items:center;
+
+
+
+justify-content:center;
+
+
+
+background:
+
+rgba(0,0,0,.85);
+
+
+
+backdrop-filter:blur(15px);
+
+
+
+z-index:5000;
+
+
+}
+
+
+
+
+
+
+
+.popup-box{
+
+
+width:600px;
+
+
+
+padding:55px;
+
+
+
+border-radius:45px;
+
+
+
+background:#0f172a;
+
+
+
+border:
+
+2px solid #67e8f9;
+
+
+
+box-shadow:
+
+
+0 0 120px #38bdf8;
+
+
+
+text-align:center;
+
+
+}
+
+
+
+
+.popup-box h1,
+
+.popup-box h2{
+
+
+color:#67e8f9;
+
+
+
+letter-spacing:8px;
+
+
+
+font-size:38px;
+
+
+}
+
+
+
+.popup-box p{
+
+
+font-size:20px;
+
+
+
+line-height:1.8;
+
+
+}
+
+
+
+.popup-box button{
+
+
+margin-top:30px;
+
+
+
+padding:16px 55px;
+
+
+
+border-radius:35px;
+
+
+
+border:none;
+
+
+
+background:#38bdf8;
+
+
+
+font-weight:bold;
+
+
+
+cursor:pointer;
+
+
+
+letter-spacing:3px;
+
+
+
+}
+
+
+
+
+.popup-box button:hover{
+
+
+box-shadow:
+
+0 0 40px #38bdf8;
+
+
+}
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+
+
+<!-- =========================
+   HTML GIOCO
+========================= -->
+
+
+
+<a href="/dashboard" class="back">
+
+← BACK TO FRANEMI
+
+</a>
+
+
+
+
+
+<h1 class="game-title">
+
+FRANEMI QUEST
+
+</h1>
+
+
+
+
+
+
+
+<!-- HUD -->
+
+
+<div class="game-hud">
+
+
+<div class="hud-line">
+
+<span>LEVEL</span>
+
+<b id="level">
+1
+</b>
+
+</div>
+
+
+
+<div class="xp-bar">
+
+<div id="xpFill"></div>
+
+</div>
+
+
+
+
+<div class="hud-line">
+
+<span>XP</span>
+
+<b>
+
+<span id="xp">
+0
+</span>
+
+/900
+
+</b>
+
+</div>
+
+
+
+
+
+<div class="hud-line">
+
+<span>STARS</span>
+
+<b>
+
+<span id="found">
+0
+</span>
+
+/9
+
+</b>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- MONDO -->
+
+
+
+<div class="space-world" id="gameWorld">
+
+
+<div class="player" id="player"></div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- MESSAGGIO -->
+
+
+<div class="bottom-message" id="bottomMessage">
+
+SEARCH FOR THE STARS ✨
+
+</div>
+
+
+
+
+
+
+
+<!-- XP -->
+
+
+<div class="xp-popup" id="xpPopup"></div>
+
+
+
+
+
+
+
+<!-- JOYSTICK -->
+
+
+<div class="joystick">
+
+
+<button class="joy up" onclick="movePlayer('up')">
+
+▲
+
+</button>
+
+
+
+<button class="joy left" onclick="movePlayer('left')">
+
+◀
+
+</button>
+
+
+
+
+<button class="joy center">
+
+✦
+
+</button>
+
+
+
+
+<button class="joy right" onclick="movePlayer('right')">
+
+▶
+
+</button>
+
+
+
+<button class="joy down" onclick="movePlayer('down')">
+
+▼
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- POPUP STELLA -->
+
+
+<div class="star-popup" id="starPopup">
+
+
+<div class="popup-box">
+
+
+<h2>
+
+✨ STELLA RACCOLTA ✨
+
+</h2>
+
+
+
+<p id="starText"></p>
+
+
+
+
+<button onclick="closeStarPopup()">
+
+CONTINUA
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- MISSIONE -->
+
+
+<div class="final-popup" id="finalPopup">
+
+
+<div class="popup-box">
+
+
+<h1>
+
+MISSIONE COMPLETATA ✨
+
+</h1>
+
+
+
+<p>
+
+Hai raggiunto il tuo obiettivo.<br><br>
+
+Hai raccolto tutte le stelle del nostro universo 🤍
+
+</p>
+
+
+
+<button onclick="openUnlock()">
+
+CONTINUA
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- LETTERA -->
+
+
+<div class="unlock-popup" id="unlockPopup">
+
+
+<div class="popup-box">
+
+
+<h1>
+
+LETTERA SBLOCCATA 🤍
+
+</h1>
+
+
+
+<p>
+
+Hai sbloccato la lettera speciale.<br><br>
+
+Il tuo ricordo ti aspetta nella sezione OUR STORY.
+
+</p>
+
+
+
+
+<button onclick="enterStory()">
+
+ENTER OUR STORY
+
+</button>
+
+
+</div>
+
+
+</div>
+<script>
+
+
+/* =====================================
+   FRANEMI QUEST ENGINE
+===================================== */
+
+
+const world = document.getElementById("gameWorld");
+
+const player = document.getElementById("player");
+
+const xpText = document.getElementById("xp");
+
+const xpFill = document.getElementById("xpFill");
+
+const foundText = document.getElementById("found");
+
+const bottomMessage = document.getElementById("bottomMessage");
+
+const xpPopup = document.getElementById("xpPopup");
+
+const starPopup = document.getElementById("starPopup");
+
+const starText = document.getElementById("starText");
+
+const finalPopup = document.getElementById("finalPopup");
+
+const unlockPopup = document.getElementById("unlockPopup");
+
+
+
+
+
+let playerX = 50;
+
+let playerY = 50;
+
+
+let xp = 0;
+
+let starsFound = 0;
+
+
+let activeStar = null;
+
+let starIndex = 0;
+
+
+
+
+
+
+
+/* POSIZIONI */
+
+const starPositions = [
+
+
+[15,20],
+
+[70,15],
+
+[35,65],
+
+[80,70],
+
+[55,35],
+
+[20,75],
+
+[65,80],
+
+[85,40],
+
+[45,20]
+
+
+];
+
+
+
+
+
+
+
+
+/* MESSAGGI */
+
+
+const starMessages = [
+
+
+"STELLA PRESA ✨ +100 XP 🤍<br>Ogni momento con te è una luce nel nostro universo.",
+
+
+"STELLA PRESA ✨ +100 XP 🤍<br>Il tuo sorriso è la mia stella preferita.",
+
+
+"STELLA PRESA ✨ +100 XP 🤍<br>Le cose semplici con te diventano ricordi eterni.",
+
+
+"STELLA PRESA ✨ +100 XP 🤍<br>Il nostro piccolo universo continua a brillare.",
+
+
+"STELLA PRESA ✨ +100 XP 🤍<br>Sei la parte più bella di questo viaggio.",
+
+
+"STELLA PRESA ✨ +100 XP 🤍<br>Ogni giorno con te vale una nuova pagina.",
+
+
+"STELLA PRESA ✨ +100 XP 🤍<br>La mia fortuna più grande sei tu.",
+
+
+"STELLA PRESA ✨ +100 XP 🤍<br>Sempre dalla parte della mia Bambi.",
+
+
+"STELLA PRESA ✨ +100 XP 🤍<br>Hai raccolto tutte le stelle del nostro universo."
+
+
+];
+
+
+
+
+
+
+
+
+
+/* CREA STELLA */
+
+
+function createStar(){
+
+
+if(starIndex >= starPositions.length){
+
+finishGame();
+
+return;
+
+}
+
+
+
+const star = document.createElement("div");
+
+
+star.className="game-star";
+
+
+star.innerHTML="★";
+
+
+
+star.style.left = starPositions[starIndex][0]+"%";
+
+star.style.top = starPositions[starIndex][1]+"%";
+
+
+
+world.appendChild(star);
+
+
+
+activeStar = star;
+
+
+
+starIndex++;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* MOVIMENTO */
+
+
+function movePlayer(direction){
+
+
+const speed = 5;
+
+
+
+if(direction==="up"){
+
+playerY -= speed;
+
+}
+
+
+if(direction==="down"){
+
+playerY += speed;
+
+}
+
+
+if(direction==="left"){
+
+playerX -= speed;
+
+}
+
+
+if(direction==="right"){
+
+playerX += speed;
+
+}
+
+
+
+
+playerX = Math.max(5,Math.min(95,playerX));
+
+playerY = Math.max(5,Math.min(95,playerY));
+
+
+
+
+player.style.left = playerX+"%";
+
+player.style.top = playerY+"%";
+
+
+
+checkStar();
+
+
+}
+
+
+
+
+
+
+
+
+
+/* TASTIERA */
+
+
+document.addEventListener("keydown",function(e){
+
+
+switch(e.key){
+
+
+case "ArrowUp":
+
+movePlayer("up");
+
+break;
+
+
+
+case "ArrowDown":
+
+movePlayer("down");
+
+break;
+
+
+
+case "ArrowLeft":
+
+movePlayer("left");
+
+break;
+
+
+
+case "ArrowRight":
+
+movePlayer("right");
+
+break;
+
+
+
+}
+
+
+
+});
+
+
+
+
+
+
+
+
+
+/* CONTROLLO COLLISIONE */
+
+
+function checkStar(){
+
+
+if(!activeStar)
+
+return;
+
+
+
+const playerRect = player.getBoundingClientRect();
+
+
+const starRect = activeStar.getBoundingClientRect();
+
+
+
+const playerXcenter =
+playerRect.left + playerRect.width/2;
+
+
+const playerYcenter =
+playerRect.top + playerRect.height/2;
+
+
+
+
+const starXcenter =
+starRect.left + starRect.width/2;
+
+
+const starYcenter =
+starRect.top + starRect.height/2;
+
+
+
+
+const distance = Math.sqrt(
+
+Math.pow(playerXcenter-starXcenter,2)
+
++
+
+Math.pow(playerYcenter-starYcenter,2)
+
+);
+
+
+
+
+if(distance < 80){
+
+
+collectStar();
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+/* RACCOLTA */
+
+
+function collectStar(){
+
+
+if(!activeStar)
+
+return;
+
+
+
+
+activeStar.classList.add("star-hide");
+
+
+
+setTimeout(()=>{
+
+
+if(activeStar){
+
+activeStar.remove();
+
+}
+
+
+},700);
+
+
+
+
+
+
+xp += 100;
+
+
+starsFound++;
+
+
+
+
+
+xpText.innerHTML = xp;
+
+
+foundText.innerHTML = starsFound;
+
+
+
+xpFill.style.width =
+
+Math.min((xp/900)*100,100)+"%";
+
+
+
+
+
+showXP();
+
+
+
+
+
+bottomMessage.innerHTML =
+
+starMessages[starsFound-1];
+
+
+
+
+
+openStarPopup(
+
+starMessages[starsFound-1]
+
+);
+
+
+
+
+
+activeStar = null;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* XP */
+
+
+function showXP(){
+
+
+xpPopup.innerHTML="✨ +100 XP ✨";
+
+
+
+xpPopup.classList.remove("xp-animation");
+
+
+
+void xpPopup.offsetWidth;
+
+
+
+xpPopup.classList.add("xp-animation");
+
+
+}
+
+
+
+
+
+
+
+
+
+/* POPUP STELLA */
+
+
+function openStarPopup(text){
+
+
+starText.innerHTML=text;
+
+
+starPopup.style.display="flex";
+
+
+}
+
+
+
+function closeStarPopup(){
+
+
+starPopup.style.display="none";
+
+
+
+if(starsFound < 9){
+
+
+setTimeout(()=>{
+
+
+createStar();
+
+
+},700);
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+/* FINALE */
+
+
+function finishGame(){
+
+
+setTimeout(()=>{
+
+
+finalPopup.style.display="flex";
+
+
+},1000);
+
+
+}
+
+
+
+
+
+
+
+function openUnlock(){
+
+
+finalPopup.style.display="none";
+
+
+
+setTimeout(()=>{
+
+
+unlockPopup.style.display="flex";
+
+
+},600);
+
+
+}
+
+
+
+
+
+
+
+
+function enterStory(){
+
+
+window.location.href="/story";
+
+
+}
+
+
+
+
+
+
+
+
+/* AVVIO */
+
+
+createStar();
+
+
+
+</script>
+
+
+{% endblock %}

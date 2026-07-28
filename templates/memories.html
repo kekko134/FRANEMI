@@ -1,0 +1,357 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+FRANEMI • Our Memories
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<a href="/dashboard" class="back">
+    ← BACK TO FRANEMI
+</a>
+
+
+
+
+<div class="memories-page">
+
+
+    <h1>
+        OUR MEMORIES
+    </h1>
+
+
+    <p class="memory-subtitle">
+        EVERY MOMENT HAS A PLACE
+    </p>
+
+
+
+
+
+    <div class="memory-space">
+
+
+
+        <button 
+        class="memory-arrow left"
+        onclick="previousMemory()">
+
+            ←
+
+        </button>
+
+
+
+
+
+
+        <div 
+        class="polaroid"
+        id="polaroid"
+        onclick="flipMemory()">
+
+
+
+            <div class="polaroid-inner">
+
+
+
+                <!-- FOTO -->
+
+                <div class="polaroid-front">
+
+
+                    <img 
+                    id="memoryImage"
+                    src="{{ url_for('static', filename='img/photo1.jpg') }}">
+
+
+
+                    <div class="photo-number">
+
+                        MEMORY
+
+                        <span id="counter">
+                            1
+                        </span>
+
+                        /4
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- RETRO -->
+
+                <div class="polaroid-back">
+
+
+                    <p id="memoryText">
+
+                    Il primo pezzo del nostro universo. ✨
+
+                    </p>
+
+
+
+                    <button onclick="closeMemory(event)">
+                        CLOSE
+                    </button>
+
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+
+        <button 
+        class="memory-arrow right"
+        onclick="nextMemory()">
+
+
+            →
+
+        </button>
+
+
+
+    </div>
+
+
+
+
+</div>
+
+
+
+{% endblock %}
+
+
+
+
+
+
+
+{% block scripts %}
+
+
+<script>
+
+
+const memories=[
+
+
+{
+
+image:"{{ url_for('static', filename='img/photo1.jpg') }}",
+
+text:
+
+"Il primo pezzo del nostro universo. Un piccolo momento che ha iniziato a costruire qualcosa di speciale. ✨"
+
+},
+
+
+
+{
+
+image:"{{ url_for('static', filename='img/photo2.jpg') }}",
+
+text:
+
+"Amo ogni momento semplice vissuto con te, perché anche le cose normali diventano ricordi bellissimi quando ci sei tu. 🌙"
+
+},
+
+
+
+{
+
+image:"{{ url_for('static', filename='img/photo3.jpg') }}",
+
+text:
+
+"Ogni tuo sorriso è un ricordo che vorrei custodire per sempre. Sei una delle stelle più luminose del mio universo. ⭐"
+
+},
+
+
+
+{
+
+image:"{{ url_for('static', filename='img/photo4.jpg') }}",
+
+text:
+
+"La nostra storia continua a essere scritta. Questa è solo una pagina di un libro pieno di nuovi ricordi da creare insieme. 💙"
+
+}
+
+
+];
+
+
+
+
+
+
+let currentMemory=0;
+
+
+const polaroid=
+document.getElementById("polaroid");
+
+
+const image=
+document.getElementById("memoryImage");
+
+
+const text=
+document.getElementById("memoryText");
+
+
+const counter=
+document.getElementById("counter");
+
+
+
+
+
+
+
+function flipMemory(){
+
+
+polaroid.classList.toggle("flipped");
+
+
+}
+
+
+
+
+
+
+
+function closeMemory(event){
+
+
+event.stopPropagation();
+
+
+polaroid.classList.remove("flipped");
+
+
+}
+
+
+
+
+
+
+
+function updateMemory(){
+
+
+polaroid.classList.remove("flipped");
+
+
+
+setTimeout(()=>{
+
+
+image.src=
+memories[currentMemory].image;
+
+
+text.innerHTML=
+memories[currentMemory].text;
+
+
+counter.innerHTML=
+currentMemory+1;
+
+
+},400);
+
+
+
+}
+
+
+
+
+
+
+
+function nextMemory(){
+
+
+currentMemory++;
+
+
+if(currentMemory>=memories.length){
+
+currentMemory=0;
+
+}
+
+
+updateMemory();
+
+
+}
+
+
+
+
+
+
+
+
+function previousMemory(){
+
+
+currentMemory--;
+
+
+if(currentMemory<0){
+
+currentMemory=memories.length-1;
+
+}
+
+
+updateMemory();
+
+
+}
+
+
+
+</script>
+
+
+{% endblock %}

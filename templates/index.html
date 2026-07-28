@@ -1,0 +1,380 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}
+
+FRANEMI - Welcome
+
+{% endblock %}
+
+
+
+
+
+
+{% block content %}
+
+
+
+<div class="intro">
+
+
+
+
+
+
+<h1 class="logo">
+
+FRANEMI
+
+</h1>
+
+
+
+
+
+
+<p class="subtitle">
+
+OUR LITTLE UNIVERSE
+
+</p>
+
+
+
+
+
+
+
+<p class="loadingText">
+
+WELCOME TO OUR LITTLE UNIVERSE
+
+</p>
+
+
+
+
+
+
+
+
+
+<div class="loading-container">
+
+
+
+
+
+<div class="loadingBar">
+
+
+<div class="loadingFill" id="loadingFill"></div>
+
+
+</div>
+
+
+
+
+
+
+<div class="percentage" id="percentage">
+
+
+0%
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- QUI APPARIRANNO SOLO 77 E 99 GRANDI -->
+
+<div id="backgroundNumber" class="background-number-container">
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+{% block scripts %}
+
+
+
+<script>
+
+
+
+
+let progress = 0;
+
+
+
+
+const loadingFill = document.getElementById("loadingFill");
+
+
+const percentage = document.getElementById("percentage");
+
+
+const backgroundNumber = document.getElementById("backgroundNumber");
+
+
+
+
+
+
+const specialNumbers = [
+
+
+2,
+
+7,
+
+8,
+
+9,
+
+22,
+
+77,
+
+99
+
+
+];
+
+
+
+
+
+
+
+
+
+function updateLoading(){
+
+
+
+progress++;
+
+
+
+
+
+loadingFill.style.width = progress + "%";
+
+
+
+
+
+
+
+if(specialNumbers.includes(progress)){
+
+
+
+percentage.innerHTML = `
+
+<span class="special-percent active">
+
+${progress}
+
+</span>
+
+%
+
+`;
+
+
+
+}else{
+
+
+
+percentage.innerHTML = progress + "%";
+
+
+}
+
+
+
+
+
+
+
+
+
+
+if(progress === 77){
+
+
+
+showBackgroundNumber("77");
+
+
+}
+
+
+
+
+
+
+if(progress === 99){
+
+
+
+showBackgroundNumber("99");
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+if(progress >=100){
+
+
+
+clearInterval(loader);
+
+
+
+setTimeout(()=>{
+
+
+window.location.href="/dashboard";
+
+
+},1500);
+
+
+
+}
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+function showBackgroundNumber(number){
+
+
+
+
+
+backgroundNumber.innerHTML = `
+
+
+<div class="big-universe-number">
+
+
+${number}
+
+
+</div>
+
+
+`;
+
+
+
+
+
+
+
+setTimeout(()=>{
+
+
+backgroundNumber.innerHTML="";
+
+
+},5000);
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+const loader = setInterval(
+
+updateLoading,
+
+80
+
+);
+
+
+
+
+
+
+</script>
+
+
+
+
+
+{% endblock %}

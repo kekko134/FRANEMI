@@ -1,0 +1,197 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    height:100vh;
+
+    overflow:hidden;
+
+    background:#020617;
+
+    color:white;
+
+    font-family:'Orbitron',sans-serif;
+
+}
+
+
+
+.space{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+}
+
+
+
+.stars{
+
+    width:200%;
+    height:200%;
+
+    background-image:
+
+    radial-gradient(circle,white 2px,transparent 2px);
+
+    background-size:100px 100px;
+
+    opacity:.4;
+
+    animation:stars 60s linear infinite;
+
+}
+
+
+
+@keyframes stars{
+
+from{
+transform:translate(0);
+}
+
+to{
+transform:translate(-300px,-400px);
+}
+
+}
+
+
+
+
+.dashboard-page{
+
+height:100vh;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+flex-direction:column;
+
+position:relative;
+
+z-index:2;
+
+}
+
+
+
+.dashboard-page h1{
+
+font-size:80px;
+
+letter-spacing:20px;
+
+
+text-shadow:
+
+0 0 30px #00e5ff;
+
+}
+
+
+
+.dashboard-page>p{
+
+color:#94a3b8;
+
+margin-top:20px;
+
+}
+
+
+
+.cards{
+
+display:flex;
+
+gap:25px;
+
+margin-top:60px;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+
+
+.card{
+
+width:230px;
+
+height:150px;
+
+
+background:
+
+rgba(255,255,255,.06);
+
+
+border:1px solid rgba(0,229,255,.3);
+
+border-radius:25px;
+
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+
+text-decoration:none;
+
+color:white;
+
+
+backdrop-filter:blur(10px);
+
+
+transition:.4s;
+
+}
+
+
+
+.card:hover{
+
+transform:translateY(-15px);
+
+box-shadow:
+
+0 0 40px #00e5ff;
+
+}
+
+
+
+.card h3{
+
+color:#00e5ff;
+
+letter-spacing:3px;
+
+}
+
+
+.card p{
+
+margin-top:15px;
+
+color:#cbd5e1;
+
+}
